@@ -1,7 +1,8 @@
 import { Printer, Sparkles } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import StudentCard from '../components/StudentCard';
+import { Link, NavLink } from 'react-router-dom';
+
 import FacultyCard from '../components/FacultyCard';
+import StudentCard from '../components/StudentCard';
 import DownloadButton from '../components/DownloadButton';
 import { siteData } from '../data/siteData';
 import { modules } from '../data/modules';
@@ -77,9 +78,26 @@ function Home() {
         </div>
       </section>
 
-      <StudentCard />
 
-      <section id="resume-section" className="resume-sheet" aria-labelledby="resume-heading">
+      <div className="homepage-three-column">
+        <nav className="homepage-navigation" aria-label="Homepage navigation">
+          <NavLink to="/" end className={({ isActive }) => `homepage-nav-link ${isActive ? 'homepage-nav-link-active' : ''}`}><span>01</span>Home</NavLink>
+          <details className="homepage-nav-details">
+            <summary><span>02</span>Subjects</summary>
+            <div>
+              <Link to="/modules">Data Science</Link>
+              <Link to="/cloud-computing/modules">Cloud Computing</Link>
+            </div>
+          </details>
+          <NavLink to="/hackathons" className={({ isActive }) => `homepage-nav-link ${isActive ? 'homepage-nav-link-active' : ''}`}><span>03</span>Hackathons</NavLink>
+          <NavLink to="/projects" className={({ isActive }) => `homepage-nav-link ${isActive ? 'homepage-nav-link-active' : ''}`}><span>04</span>Projects</NavLink>
+          <NavLink to="/skill-learn" className={({ isActive }) => `homepage-nav-link ${isActive ? 'homepage-nav-link-active' : ''}`}><span>05</span>Skill Learn</NavLink>
+          <NavLink to="/careers" className={({ isActive }) => `homepage-nav-link ${isActive ? 'homepage-nav-link-active' : ''}`}><span>06</span>Careers</NavLink>
+        </nav>
+
+        <main className="homepage-middle-column">
+          <FacultyCard />
+          <section id="resume-section" className="resume-sheet homepage-resume" aria-labelledby="resume-heading">
         <div className="resume-heading-row">
           <div>
             <p className="eyebrow">About Me · Resume</p>
@@ -173,11 +191,15 @@ function Home() {
             </section>
           </aside>
         </div>
-      </section>
+          </section>
+        </main>
 
-      <section className="cards-grid two-up">
-        <FacultyCard />
-        <section className="course-panel info-card">
+        <aside className="homepage-right-column" aria-label="Student identity">
+          <StudentCard />
+        </aside>
+      </div>
+
+      <section className="course-panel info-card homepage-course-panel">
           <div className="section-heading-row">
             <div>
               <p className="eyebrow">Course Information</p>
@@ -192,7 +214,6 @@ function Home() {
             <div><span>Academic Year</span><strong>{siteData.course.academicYear}</strong></div>
             <div><span>Semester</span><strong>{siteData.course.semester}</strong></div>
           </div>
-        </section>
       </section>
 
       <section className="syllabus-panel info-card">

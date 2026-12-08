@@ -1,17 +1,20 @@
 import { modules } from '../data/modules';
 import ModuleCard from '../components/ModuleCard';
 
-function Modules() {
+function Modules({ subject = 'data-science', moduleData = modules }) {
+  const isDataScience = subject === 'data-science';
+  const basePath = isDataScience ? '/modules' : '/cloud-computing/modules';
+
   return (
     <div className="page-section">
       <div className="page-heading">
-        <p className="eyebrow">Academic Structure</p>
+        <p className="eyebrow">{isDataScience ? 'Data Science' : 'Cloud Computing'} · Academic Structure</p>
         <h1>Modules</h1>
       </div>
 
       <div className="cards-grid modules-grid">
-        {modules.map((module) => (
-          <ModuleCard key={module.id} module={module} />
+        {moduleData.map((module) => (
+          <ModuleCard key={module.id} module={module} basePath={basePath} />
         ))}
       </div>
     </div>

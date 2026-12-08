@@ -41,7 +41,7 @@ function Tools() {
     <div className="page-section">
       <div className="page-heading">
         <p className="eyebrow">Data Science Tools</p>
-        <h1>Data Science Laboratory Tools</h1>
+        <h1>Digital Library Tools</h1>
       </div>
 
       <div className="cards-grid tools-grid">

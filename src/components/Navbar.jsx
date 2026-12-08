@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 const navItems = [
   { to: '/', label: 'Home' },
-  { to: '/modules', label: 'Modules' },
-  { to: '/experiments', label: 'Experiments' },
-  { to: '/tools', label: 'Tools' },
-  { to: '/resources', label: 'Resources' },
+  { to: '/subjects', label: 'Subjects', dropdown: true },
+  { to: '/hackathons', label: 'Hackathons' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/skill-learn', label: 'Skill Learn' },
+  { to: '/careers', label: 'Careers' },
 ];
 
 function Navbar() {
@@ -28,7 +29,21 @@ function Navbar() {
       </button>
 
       <div className={`nav-links ${menuOpen ? 'nav-links-open' : ''}`}>
-        {navItems.map((item) => (
+        {navItems.map((item) => item.dropdown ? (
+          <div className="nav-dropdown" key={item.to}>
+            <NavLink
+              to="/subjects"
+              className={({ isActive }) => `nav-link nav-dropdown-toggle ${isActive ? 'nav-link-active' : ''}`}
+              onClick={closeMenu}
+            >
+              Subjects <ChevronDown size={14} />
+            </NavLink>
+            <div className="nav-dropdown-menu">
+              <NavLink to="/modules" onClick={closeMenu}>Data Science</NavLink>
+              <NavLink to="/cloud-computing/modules" onClick={closeMenu}>Cloud Computing</NavLink>
+            </div>
+          </div>
+        ) : (
           <NavLink
             key={item.to}
             to={item.to}

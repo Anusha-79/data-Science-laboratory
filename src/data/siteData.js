@@ -1,12 +1,12 @@
 export const siteData = {
   collegeName: 'Mohan Babu University',
-  collegeLogo: '/logo.png',
-  laboratoryName: 'DS Laboratory',
+  collegeLogo: '/mbu-logo.svg',
+  laboratoryName: 'Digital Library',
   department: 'School of Computing',
   courseId: 'DS-101',
   academicYear: '2026-2027',
   semester: 'Semester 5',
-  collegeTag: 'A professional academic laboratory portal',
+  collegeTag: 'A professional academic digital library portal',
   student: {
     name: 'Munga Anusha',
     rollNo: '24102A030081',
@@ -35,8 +35,8 @@ export const siteData = {
     ],
     projects: [
       {
-        name: 'Data Science Subject Laboratory',
-        description: 'An educational website for organizing Data Science laboratory modules, experiments, coding practice, learning tools, and study resources.',
+        name: 'Digital Library',
+        description: 'An educational website for organizing Digital Library modules, experiments, coding practice, learning tools, and study resources.',
       },
       {
         name: 'Ice Cream Shop Project',
@@ -59,7 +59,7 @@ export const siteData = {
     department: 'Data Science',
   },
   course: {
-    name: 'Data Science Laboratory',
+    name: 'Digital Library',
     courseId: 'DS-101',
     department: 'Data Science',
     academicYear: '2026-2027',

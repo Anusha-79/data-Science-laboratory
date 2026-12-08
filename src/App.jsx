@@ -10,8 +10,12 @@ import ExperimentDetails from './pages/ExperimentDetails';
 import Tools from './pages/Tools';
 import Resources from './pages/Resources';
 import NotFound from './pages/NotFound';
+import Subjects from './pages/Subjects';
+import { Hackathons, Projects, SkillLearn, Careers } from './pages/LearningPages';
 import { modules } from './data/modules';
 import { experiments } from './data/experiments';
+import { cloudModules } from './data/cloudModules';
+import { cloudExperiments } from './data/cloudExperiments';
 import { tools } from './data/tools';
 import { resources } from './data/resources';
 
@@ -35,7 +39,21 @@ function App() {
     experiments.forEach((experiment) => {
       const label = `Experiment ${experiment.number}: ${experiment.title}`;
       if (label.toLowerCase().includes(query) || experiment.objective.toLowerCase().includes(query)) {
-        resultMap.push({ label, type: 'Experiment', to: `/experiments/${experiment.id}` });
+        resultMap.push({ label, type: 'Data Science Experiment', to: `/experiments/${experiment.id}` });
+      }
+    });
+
+    cloudModules.forEach((module) => {
+      const label = `Cloud Module ${module.number}: ${module.title}`;
+      if (label.toLowerCase().includes(query) || module.description.toLowerCase().includes(query)) {
+        resultMap.push({ label, type: 'Cloud Module', to: `/cloud-computing/modules/${module.id}` });
+      }
+    });
+
+    cloudExperiments.forEach((experiment) => {
+      const label = `Cloud Experiment ${experiment.number}: ${experiment.title}`;
+      if (label.toLowerCase().includes(query) || experiment.objective.toLowerCase().includes(query)) {
+        resultMap.push({ label, type: 'Cloud Experiment', to: `/cloud-computing/experiments/${experiment.id}` });
       }
     });
 
@@ -62,10 +80,19 @@ function App() {
       <main className="page-shell">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/subjects" element={<Subjects />} />
+          <Route path="/hackathons" element={<Hackathons />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/skill-learn" element={<SkillLearn />} />
+          <Route path="/careers" element={<Careers />} />
           <Route path="/modules" element={<Modules />} />
           <Route path="/modules/:id" element={<ModuleDetails />} />
           <Route path="/experiments" element={<Experiments />} />
           <Route path="/experiments/:id" element={<ExperimentDetails />} />
+          <Route path="/cloud-computing/modules" element={<Modules subject="cloud-computing" moduleData={cloudModules} />} />
+          <Route path="/cloud-computing/modules/:id" element={<ModuleDetails subject="cloud-computing" moduleData={cloudModules} />} />
+          <Route path="/cloud-computing/experiments" element={<Experiments subject="cloud-computing" experimentData={cloudExperiments} />} />
+          <Route path="/cloud-computing/experiments/:id" element={<ExperimentDetails subject="cloud-computing" experimentData={cloudExperiments} />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="*" element={<NotFound />} />

@@ -16,8 +16,8 @@ function Header({ searchTerm, onSearchChange, results }) {
   }, [theme]);
 
   const handleLogoError = (event) => {
-    if (event.currentTarget.src !== `${window.location.origin}/student-photo.jpg`) {
-      event.currentTarget.src = '/student-photo.jpg';
+    if (event.currentTarget.src !== `${window.location.origin}/mbu-logo.svg`) {
+      event.currentTarget.src = '/mbu-logo.svg';
     }
     event.currentTarget.onerror = null;
   };
@@ -38,7 +38,7 @@ function Header({ searchTerm, onSearchChange, results }) {
         <Link to="/" className="brand-area" aria-label="Go to home page" onClick={handleProfilePhotoClick}>
           <div className="brand-logo-wrap">
             <img
-              src={siteData.student.photo || '/student-photo.jpg'}
+              src={siteData.collegeLogo || '/mbu-logo.svg'}
               alt={`${siteData.student.name} profile`}
               className="brand-logo"
               onError={handleLogoError}

@@ -1,7 +1,7 @@
 import { ArrowRight, BookOpenText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-function ModuleCard({ module }) {
+function ModuleCard({ module, basePath = '/modules' }) {
   return (
     <div className="module-card card-hover">
       <div className="module-card-header">
@@ -16,7 +16,7 @@ function ModuleCard({ module }) {
         <span>Topics: {module.topics}</span>
       </div>
 
-      <Link to={`/modules/${module.id}`} className="text-link">
+      <Link to={`${basePath}/${module.id}`} className="text-link">
         View Module <ArrowRight size={16} />
       </Link>
     </div>

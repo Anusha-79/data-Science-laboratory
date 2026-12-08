@@ -3,10 +3,11 @@ import { siteData } from '../data/siteData';
 
 const quickLinks = [
   { to: '/', label: 'Home' },
-  { to: '/modules', label: 'Modules' },
-  { to: '/experiments', label: 'Experiments' },
-  { to: '/tools', label: 'Tools' },
-  { to: '/resources', label: 'Resources' },
+  { to: '/subjects', label: 'Subjects' },
+  { to: '/hackathons', label: 'Hackathons' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/skill-learn', label: 'Skill Learn' },
+  { to: '/careers', label: 'Careers' },
 ];
 
 function Footer() {
@@ -16,8 +17,8 @@ function Footer() {
         <div>
           <div className="footer-brand">{siteData.collegeName}</div>
           <p>{siteData.department}</p>
-          <p>Data Science</p>
-          <p>DS Laboratory</p>
+          <p>Data Science · Cloud Computing</p>
+          <p>Digital Library</p>
         </div>
 
         <div>
@@ -31,7 +32,7 @@ function Footer() {
           </ul>
         </div>
       </div>
-      <div className="footer-bottom">© 2026 DS Laboratory · {siteData.collegeName}</div>
+      <div className="footer-bottom">© 2026 Digital Library · {siteData.collegeName}</div>
     </footer>
   );
 }

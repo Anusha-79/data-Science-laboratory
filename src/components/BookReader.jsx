@@ -72,7 +72,7 @@ function BookReader({ book, initialPage = 0, onClose }) {
 
           <div className="book-stage">
             <article className="book-page" key={pageIndex} aria-live="polite">
-              <span className="book-page-kicker">DS LABORATORY · STUDY NOTES</span>
+              <span className="book-page-kicker">DIGITAL LIBRARY · STUDY NOTES</span>
               <h2>{page.title}</h2>
               <div className="book-page-content">
                 {page.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

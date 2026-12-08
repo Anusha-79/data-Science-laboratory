@@ -4,16 +4,18 @@ import CodeEditor from '../components/CodeEditor';
 import YouTubeEmbed from '../components/YouTubeEmbed';
 import { experiments } from '../data/experiments';
 
-function ExperimentDetails() {
+function ExperimentDetails({ subject = 'data-science', experimentData = experiments }) {
   const { id } = useParams();
-  const experiment = experiments.find((entry) => String(entry.id) === String(id));
+  const experiment = experimentData.find((entry) => String(entry.id) === String(id));
+  const isDataScience = subject === 'data-science';
+  const backPath = isDataScience ? '/experiments' : '/cloud-computing/experiments';
 
   if (!experiment) {
     return (
       <div className="page-section not-found-box">
         <h1>404 - Page Not Found</h1>
         <p>The requested experiment could not be found.</p>
-        <Link to="/experiments" className="primary-button">Back to Experiments</Link>
+        <Link to={backPath} className="primary-button">Back to Experiments</Link>
       </div>
     );
   }
@@ -25,7 +27,7 @@ function ExperimentDetails() {
           <p className="eyebrow">Experiment {experiment.number}</p>
           <h1>{experiment.title}</h1>
         </div>
-        <Link to="/experiments" className="secondary-button small-button">
+        <Link to={backPath} className="secondary-button small-button">
           <ArrowLeft size={15} /> Back to Experiments
         </Link>
       </div>

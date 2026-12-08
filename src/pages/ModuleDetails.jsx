@@ -4,9 +4,12 @@ import { Link, useParams } from 'react-router-dom';
 import { jsPDF } from 'jspdf';
 import { modules } from '../data/modules';
 
-function ModuleDetails() {
+function ModuleDetails({ subject = 'data-science', moduleData = modules }) {
   const { id } = useParams();
-  const module = modules.find((entry) => String(entry.id) === String(id));
+  const module = moduleData.find((entry) => String(entry.id) === String(id));
+  const isDataScience = subject === 'data-science';
+  const backPath = isDataScience ? '/modules' : '/cloud-computing/modules';
+  const experimentBasePath = isDataScience ? '/experiments' : '/cloud-computing/experiments';
   const [pageIndex, setPageIndex] = useState(0);
   const [isReaderOpen, setIsReaderOpen] = useState(false);
 
@@ -33,7 +36,7 @@ function ModuleDetails() {
     pdf.setFontSize(24);
     pdf.text(title, margin, 48);
     pdf.setFontSize(12);
-    pdf.text('Data Science Laboratory Study Notes', margin, 68);
+    pdf.text('Digital Library Study Notes', margin, 68);
 
     let pageNumber = 1;
     module.pages.forEach((page, index) => {
@@ -91,7 +94,7 @@ function ModuleDetails() {
       <div className="page-section not-found-box">
         <h1>404 - Page Not Found</h1>
         <p>The requested module could not be found.</p>
-        <Link to="/modules" className="primary-button">Back to Modules</Link>
+        <Link to={backPath} className="primary-button">Back to Modules</Link>
       </div>
     );
   }
@@ -103,7 +106,7 @@ function ModuleDetails() {
           <p className="eyebrow">Module {module.number}</p>
           <h1>{module.title}</h1>
         </div>
-        <Link to="/modules" className="secondary-button small-button">
+        <Link to={backPath} className="secondary-button small-button">
           <ArrowLeft size={15} /> Back to Modules
         </Link>
       </div>
@@ -175,7 +178,7 @@ function ModuleDetails() {
         </div>
         <div className="practice-links">
           {module.relatedExperiments.map((expId) => ( 
-            <Link key={expId} to={`/experiments/${expId}`} className="secondary-button small-button">
+            <Link key={expId} to={`${experimentBasePath}/${expId}`} className="secondary-button small-button">
               Open Experiment {expId}
             </Link>
           ))}
@@ -199,7 +202,7 @@ function ModuleDetails() {
 
             <div className="book-stage">
               <article className="book-page">
-                <span className="book-page-kicker">DS LABORATORY · STUDY NOTES</span>
+                <span className="book-page-kicker">DIGITAL LIBRARY · STUDY NOTES</span>
                 <h2>{currentPage.title}</h2>
                 <div className="book-page-content">
                   <p>{currentPage.objective}</p>

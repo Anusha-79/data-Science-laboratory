@@ -1,7 +1,7 @@
 import { ArrowRight, PlayCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-function ExperimentCard({ experiment }) {
+function ExperimentCard({ experiment, basePath = '/experiments' }) {
   return (
     <div className="experiment-card card-hover">
       <div className="experiment-thumb">
@@ -27,7 +27,7 @@ function ExperimentCard({ experiment }) {
         <h3>{experiment.title}</h3>
         <p>{experiment.objective}</p>
 
-        <Link to={`/experiments/${experiment.id}`} className="primary-button small-button">
+        <Link to={`${basePath}/${experiment.id}`} className="primary-button small-button">
           View Experiment <ArrowRight size={16} />
         </Link>
       </div>
