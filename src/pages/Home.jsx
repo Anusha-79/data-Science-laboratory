@@ -1,5 +1,5 @@
-import { Printer, Sparkles } from 'lucide-react';
-import { Link, NavLink } from 'react-router-dom';
+import { ArrowRight, BookOpen, FlaskConical, Printer, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 import FacultyCard from '../components/FacultyCard';
 import StudentCard from '../components/StudentCard';
@@ -65,38 +65,44 @@ function Home() {
 
   return (
     <div className="page-section">
-      <section className="hero-panel">
-        <div className="hero-content">
-          <span className="hero-tag">{siteData.department}</span>
-          <h1>{siteData.laboratoryName}</h1>
-          <h2>{siteData.collegeName}</h2>
-          <p>{siteData.collegeTag}</p>
-          <div className="hero-actions">
-            <Link to="/modules" className="primary-button">Explore Modules</Link>
-            <Link to="/experiments" className="secondary-button">View Experiments</Link>
-          </div>
-        </div>
-      </section>
-
-
       <div className="homepage-three-column">
-        <nav className="homepage-navigation" aria-label="Homepage navigation">
-          <NavLink to="/" end className={({ isActive }) => `homepage-nav-link ${isActive ? 'homepage-nav-link-active' : ''}`}><span>01</span>Home</NavLink>
-          <details className="homepage-nav-details">
-            <summary><span>02</span>Subjects</summary>
-            <div>
-              <Link to="/modules">Data Science</Link>
-              <Link to="/cloud-computing/modules">Cloud Computing</Link>
+        <div className="homepage-middle-column">
+          <section className="hero-panel homepage-welcome">
+            <div className="hero-content">
+              <span className="hero-tag">{siteData.department}</span>
+              <h1>Welcome, {siteData.student.name}</h1>
+              <h2>{siteData.laboratoryName} · {siteData.collegeName}</h2>
+              <p>{siteData.student.aboutMe}</p>
+              <div className="hero-actions">
+                <Link to="/modules" className="primary-button">Explore Modules <ArrowRight size={16} /></Link>
+                <Link to="/experiments" className="secondary-button">View Experiments</Link>
+              </div>
             </div>
-          </details>
-          <NavLink to="/hackathons" className={({ isActive }) => `homepage-nav-link ${isActive ? 'homepage-nav-link-active' : ''}`}><span>03</span>Hackathons</NavLink>
-          <NavLink to="/projects" className={({ isActive }) => `homepage-nav-link ${isActive ? 'homepage-nav-link-active' : ''}`}><span>04</span>Projects</NavLink>
-          <NavLink to="/skill-learn" className={({ isActive }) => `homepage-nav-link ${isActive ? 'homepage-nav-link-active' : ''}`}><span>05</span>Skill Learn</NavLink>
-          <NavLink to="/careers" className={({ isActive }) => `homepage-nav-link ${isActive ? 'homepage-nav-link-active' : ''}`}><span>06</span>Careers</NavLink>
-        </nav>
+          </section>
 
-        <main className="homepage-middle-column">
           <FacultyCard />
+          <section className="course-panel info-card homepage-course-panel">
+            <div className="section-heading-row">
+              <div>
+                <p className="eyebrow">Course Information</p>
+                <h2>Laboratory Overview</h2>
+              </div>
+              <Sparkles size={18} className="sparkle" />
+            </div>
+            <div className="course-grid">
+              <div><span>Course/Laboratory Name</span><strong>{siteData.course.name}</strong></div>
+              <div><span>Course ID</span><strong>{siteData.course.courseId}</strong></div>
+              <div><span>Department</span><strong>{siteData.course.department}</strong></div>
+              <div><span>Academic Year</span><strong>{siteData.course.academicYear}</strong></div>
+              <div><span>Semester</span><strong>{siteData.course.semester}</strong></div>
+            </div>
+            <div className="homepage-quick-links" aria-label="Academic resources">
+              <Link to="/subjects"><BookOpen size={16} /> Subjects</Link>
+              <Link to="/experiments"><FlaskConical size={16} /> Experiments</Link>
+              <Link to="/resources"><ArrowRight size={16} /> Course resources</Link>
+            </div>
+          </section>
+
           <section id="resume-section" className="resume-sheet homepage-resume" aria-labelledby="resume-heading">
         <div className="resume-heading-row">
           <div>
@@ -192,29 +198,21 @@ function Home() {
           </aside>
         </div>
           </section>
-        </main>
+        </div>
 
         <aside className="homepage-right-column" aria-label="Student identity">
           <StudentCard />
+          <section className="info-card resume-access-panel" aria-labelledby="resume-access-heading">
+            <p className="eyebrow">Student Portfolio</p>
+            <h2 id="resume-access-heading">Resume</h2>
+            <p>{siteData.resume.degree} · {siteData.resume.specialization}</p>
+            <div className="resume-access-actions">
+              <a href="#resume-section" className="primary-button small-button">View Resume</a>
+              <button type="button" className="secondary-button small-button" onClick={handleResumeDownload}>Download Resume</button>
+            </div>
+          </section>
         </aside>
       </div>
-
-      <section className="course-panel info-card homepage-course-panel">
-          <div className="section-heading-row">
-            <div>
-              <p className="eyebrow">Course Information</p>
-              <h2>Laboratory Overview</h2>
-            </div>
-            <Sparkles size={18} className="sparkle" />
-          </div>
-          <div className="course-grid">
-            <div><span>Course/Laboratory Name</span><strong>{siteData.course.name}</strong></div>
-            <div><span>Course ID</span><strong>{siteData.course.courseId}</strong></div>
-            <div><span>Department</span><strong>{siteData.course.department}</strong></div>
-            <div><span>Academic Year</span><strong>{siteData.course.academicYear}</strong></div>
-            <div><span>Semester</span><strong>{siteData.course.semester}</strong></div>
-          </div>
-      </section>
 
       <section className="syllabus-panel info-card">
         <div className="section-heading-row">

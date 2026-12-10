@@ -38,13 +38,14 @@ function StudentCard() {
           </div>
           <div className="student-id-details">
             <h3>{student.name}</h3>
-            <p>{resume.degree} · {student.branch}</p>
+            <p>{resume.degree} · CSE – Data Science</p>
             <div className="student-id-fields">
               <div><span>Roll No</span><strong>{student.rollNo}</strong></div>
               <div><span>Section</span><strong>{student.section}</strong></div>
-              <div><span>Specialization</span><strong>{resume.specialization}</strong></div>
-              <div><span>Location</span><strong>{resume.location}</strong></div>
-              <div><span>Expected Graduation</span><strong>{resume.graduation}</strong></div>
+              <div><span>Course ID</span><strong>{siteData.course.courseId}</strong></div>
+              <div><span>Academic Year</span><strong>2026–2027</strong></div>
+              <div><span>Semester</span><strong>V</strong></div>
+              <div><span>University</span><strong>{siteData.collegeName}</strong></div>
             </div>
           </div>
         </div>

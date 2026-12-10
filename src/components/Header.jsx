@@ -22,24 +22,14 @@ function Header({ searchTerm, onSearchChange, results }) {
     event.currentTarget.onerror = null;
   };
 
-  const handleProfilePhotoClick = (event) => {
-    const resumeSection = document.getElementById('resume-section');
-    if (resumeSection) {
-      event.preventDefault();
-      resumeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    window.location.href = '/#resume-section';
-  };
-
   return (
     <header className="site-header">
       <div className="topbar-wrap">
-        <Link to="/" className="brand-area" aria-label="Go to home page" onClick={handleProfilePhotoClick}>
+        <Link to="/" className="brand-area" aria-label="Go to home page">
           <div className="brand-logo-wrap">
             <img
               src={siteData.collegeLogo || '/mbu-logo.svg'}
-              alt={`${siteData.student.name} profile`}
+              alt={`${siteData.collegeName} logo`}
               className="brand-logo"
               onError={handleLogoError}
             />

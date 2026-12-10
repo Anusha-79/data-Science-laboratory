@@ -218,7 +218,7 @@ result
       </div>
 
       <div className="output-panel">
-        <h4>Output</h4>
+        <h4>Result</h4>
         <pre>{output || 'No output yet.'}</pre>
         {plots.map((plot, index) => (
           <img
